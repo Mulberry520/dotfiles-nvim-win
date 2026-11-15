@@ -20,7 +20,9 @@ return {
       return
     end
 
-    local cmd = string.format('cd "%s"; & "%s" install', plugin.dir, yarn_path)
+    -- Only app/ deps are needed at runtime; frozen lockfile keeps the plugin repo clean.
+    local app_dir = vim.fs.joinpath(plugin.dir, "app")
+    local cmd = string.format('cd "%s"; & "%s" install --frozen-lockfile', app_dir, yarn_path)
     local output = vim.fn.system(cmd)
     if vim.v.shell_error ~= 0 then
       vim.schedule(function()
