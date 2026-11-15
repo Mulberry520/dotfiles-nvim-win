@@ -8,15 +8,10 @@ return {
         indent = { last = "└─" },
       },
       modes = {
-        diagnostics = {
-          desc = "Diagnostics",
-        },
         lsp_references = {
-          desc = "LSP References",
           params = { include_declaration = false },
         },
         symbols = {
-          desc = "Document Symbols",
           filter = { kind = { "Class", "Function", "Method", "Interface", "Module" } },
         },
       },
