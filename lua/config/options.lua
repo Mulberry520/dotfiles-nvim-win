@@ -6,6 +6,8 @@
 vim.opt.wrap = true
 vim.opt.breakindent = true
 
+vim.filetype.add({ extension = { xaml = "xml" } })
+
 -- Set terminal to pwsh
 LazyVim.terminal.setup("pwsh")
 
