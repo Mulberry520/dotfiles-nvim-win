@@ -4,8 +4,9 @@ return {
   opts = function(_, opts)
     local java = require("custom.java")
 
+    local java_exe = java.get_exe_path("25")
     table.insert(opts.cmd, 2, "--java-executable")
-    table.insert(opts.cmd, 3, java.get_exe_path(java.jdtls_min_jdk_ver))
+    table.insert(opts.cmd, 3, java_exe)
     opts.settings = vim.tbl_deep_extend("force", opts.settings or {}, {
       java = {
         configuration = {
